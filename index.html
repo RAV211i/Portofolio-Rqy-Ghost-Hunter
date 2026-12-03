@@ -1,0 +1,3982 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Classified Personnel File — Raqiy Van Hellsing, Elite Paranormal Investigator & Ghost Hunter. Van Hellsing Paranormal Investigation Division." />
+  <title>RAQIY VAN HELLSING | Classified Personnel Dossier</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-primary: #08090D;
+      --bg-secondary: #101116;
+      --bg-card: #171820;
+      --bg-card-hover: #1D1E28;
+      --crimson: #8B1E2D;
+      --blood-red: #C6283D;
+      --crimson-glow: rgba(198, 40, 61, 0.28);
+      --gold: #BDA77C;
+      --gold-dim: rgba(189, 167, 124, 0.35);
+      --text-primary: #EAEAEA;
+      --text-secondary: #92929D;
+      --border-subtle: rgba(139, 30, 45, 0.35);
+      --border-gold: rgba(189, 167, 124, 0.22);
+
+      --font-heading: 'Cinzel', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --nav-height: 78px;
+      --transition-smooth: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-dramatic: 0 22px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: var(--crimson);
+      color: var(--text-primary);
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Film Grain & Subtle Vignette Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9989;
+      background: radial-gradient(circle at center, transparent 58%, rgba(4, 5, 8, 0.72) 100%);
+    }
+
+    /* Ambient Background Canvas for Subtle Dust / Ash Particles */
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Custom Desktop Cursor */
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10000;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease, width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor-dot {
+        display: block;
+        width: 5px;
+        height: 5px;
+        background-color: var(--blood-red);
+        box-shadow: 0 0 8px var(--blood-red);
+      }
+
+      .custom-cursor-ring {
+        display: block;
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(189, 167, 124, 0.45);
+      }
+
+      .custom-cursor-ring.is-hovering {
+        width: 46px;
+        height: 46px;
+        border-color: var(--blood-red);
+        background-color: rgba(139, 30, 45, 0.08);
+      }
+    }
+
+    /* ==========================================================================
+       3. LOADING SCREEN
+       ========================================================================== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background-color: #050609;
+      z-index: 10005;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 1.5rem;
+      animation: pulseCrest 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseCrest {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(198, 40, 61, 0.35));
+        transform: scale(0.98);
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(198, 40, 61, 0.85));
+        transform: scale(1.03);
+      }
+    }
+
+    .loader-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      text-align: center;
+    }
+
+    .loader-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .loader-bar-wrap {
+      width: 220px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--blood-red), var(--gold));
+      animation: loadProgress 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      60% { width: 78%; }
+      100% { width: 100%; }
+    }
+
+    /* ==========================================================================
+       4. LAYOUT UTILITIES & TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid rgba(189, 167, 124, 0.08);
+      border-bottom: 1px solid rgba(189, 167, 124, 0.08);
+    }
+
+    .section-header {
+      margin-bottom: 3.75rem;
+      position: relative;
+    }
+
+    .section-header.center {
+      text-align: center;
+      max-width: 740px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blood-red);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-kicker::before,
+    .section-kicker::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--crimson);
+    }
+
+    .section-header:not(.center) .section-kicker::before {
+      display: none;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--gold);
+      margin-top: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    .gothic-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.25rem 0 0;
+    }
+
+    .gothic-divider span {
+      height: 1px;
+      width: 65px;
+      background: linear-gradient(90deg, transparent, var(--crimson));
+    }
+
+    .gothic-divider span:last-child {
+      background: linear-gradient(90deg, var(--crimson), transparent);
+    }
+
+    .gothic-divider i {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.92rem 1.85rem;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson) 0%, #63121E 100%);
+      border-color: var(--blood-red);
+      color: var(--text-primary);
+      box-shadow: 0 8px 25px rgba(139, 30, 45, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--blood-red) 0%, var(--crimson) 100%);
+      box-shadow: 0 10px 32px rgba(198, 40, 61, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(23, 24, 32, 0.65);
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(189, 167, 124, 0.08);
+      color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ==========================================================================
+       5. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, height 0.35s ease;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(8, 9, 13, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      height: 70px;
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo-main {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.56rem;
+      letter-spacing: 0.26em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 0.4rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blood-red), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Ambient Audio Toggle Button */
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.75rem;
+      border: 1px solid var(--border-gold);
+      background: rgba(16, 17, 22, 0.75);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: var(--transition-smooth);
+    }
+
+    .audio-toggle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .audio-toggle.active {
+      border-color: var(--blood-red);
+      color: var(--text-primary);
+      box-shadow: 0 0 12px rgba(198, 40, 61, 0.3);
+    }
+
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .audio-bars span {
+      width: 2px;
+      height: 4px;
+      background-color: var(--gold);
+      transition: height 0.2s ease;
+    }
+
+    .audio-toggle.active .audio-bars span {
+      background-color: var(--blood-red);
+      animation: soundWave 0.9s infinite ease-in-out;
+    }
+
+    .audio-toggle.active .audio-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .audio-toggle.active .audio-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes soundWave {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* Hamburger Button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 34px;
+      height: 34px;
+      padding: 4px;
+      z-index: 1005;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-primary);
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+      background-color: var(--blood-red);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+      background-color: var(--blood-red);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION (CINEMATIC LANDING)
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--nav-height) + 2.5rem) 0 4.5rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 28%, rgba(139, 30, 45, 0.24) 0%, rgba(8, 9, 13, 0.15) 42%, var(--bg-primary) 78%),
+        linear-gradient(180deg, #06070A 0%, #0B0C12 55%, var(--bg-primary) 100%);
+    }
+
+    /* Gothic Castle Silhouette & Blood Moon Backdrop */
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blood-moon {
+      position: absolute;
+      top: 10%;
+      right: 12%;
+      width: clamp(220px, 26vw, 370px);
+      height: clamp(220px, 26vw, 370px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #D9384D 0%, #8B1E2D 52%, #3D0A12 88%, transparent 100%);
+      box-shadow:
+        0 0 80px rgba(198, 40, 61, 0.42),
+        0 0 160px rgba(139, 30, 45, 0.28);
+      opacity: 0.78;
+      animation: moonFloat 14s ease-in-out infinite alternate;
+    }
+
+    .blood-moon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-image:
+        radial-gradient(circle at 28% 40%, rgba(20, 4, 8, 0.35) 0%, transparent 18%),
+        radial-gradient(circle at 65% 60%, rgba(20, 4, 8, 0.4) 0%, transparent 25%),
+        radial-gradient(circle at 52% 24%, rgba(20, 4, 8, 0.28) 0%, transparent 14%);
+    }
+
+    @keyframes moonFloat {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-14px) scale(1.03); }
+    }
+
+    .castle-silhouette {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      max-width: 1300px;
+      height: auto;
+      opacity: 0.42;
+    }
+
+    .hero-fog {
+      position: absolute;
+      bottom: -5%;
+      left: -10%;
+      width: 120%;
+      height: 220px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 17, 22, 0.78) 60%, var(--bg-primary) 100%);
+      filter: blur(12px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .classified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(23, 24, 32, 0.75);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: heroFadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .classified-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blood-red);
+      box-shadow: 0 0 10px var(--blood-red);
+      animation: blinkDot 1.8s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .classified-badge span {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .hero-name {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 4.9rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-shadow: 0 10px 35px rgba(0, 0, 0, 0.9);
+      margin-bottom: 0.65rem;
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards 0.35s;
+    }
+
+    .hero-name span {
+      display: block;
+      background: linear-gradient(180deg, #FFFFFF 20%, #BDB7AC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-family: var(--font-heading);
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--blood-red);
+      text-transform: uppercase;
+      margin-bottom: 1.35rem;
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards 0.5s;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      font-style: italic;
+      color: var(--gold);
+      border-left: 2px solid var(--crimson);
+      padding-left: 1.15rem;
+      margin-bottom: 1.35rem;
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards 0.65s;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 2.15rem;
+      line-height: 1.75;
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards 0.8s;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards 0.95s;
+    }
+
+    .hero-status-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: rgba(16, 17, 22, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--blood-red);
+      opacity: 0;
+      animation: heroFadeUp 0.9s ease forwards 1.1s;
+    }
+
+    .status-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .status-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-label::before {
+      content: '●';
+      color: var(--blood-red);
+      font-size: 0.55rem;
+    }
+
+    .status-value {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Right Hero Portrait Frame (Gothic Hunter Dossier Card) */
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      animation: heroFadeUp 1.1s ease forwards 0.7s;
+    }
+
+    .hunter-frame {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(165deg, #161720 0%, #090A0E 100%);
+      border: 1px solid var(--border-gold);
+      padding: 12px;
+      box-shadow: var(--shadow-dramatic), 0 0 50px rgba(139, 30, 45, 0.22);
+    }
+
+    .hunter-frame::before,
+    .hunter-frame::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--blood-red);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .hunter-frame::before {
+      top: -5px;
+      left: -5px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .hunter-frame::after {
+      bottom: -5px;
+      right: -5px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .hunter-canvas {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 26%, rgba(198, 40, 61, 0.32) 0%, #0C0D12 68%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid rgba(139, 30, 45, 0.3);
+    }
+
+    .hunter-svg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hunter-dossier-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 1.35rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(8, 9, 13, 0.92) 45%, #08090D 100%);
+      border-top: 1px solid rgba(189, 167, 124, 0.18);
+    }
+
+    .dossier-id {
+      font-size: 0.64rem;
+      letter-spacing: 0.26em;
+      color: var(--blood-red);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .dossier-epithets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .epithet-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.6rem;
+      background: rgba(139, 30, 45, 0.18);
+      border: 1px solid rgba(198, 40, 61, 0.4);
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       7. ABOUT ME / PERSONNEL PROFILE
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3.25rem;
+      align-items: start;
+    }
+
+    .dossier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2.25rem;
+      position: relative;
+      box-shadow: var(--shadow-dramatic);
+    }
+
+    .dossier-card::before {
+      content: 'TOP SECRET // ARCHIVE FILE';
+      position: absolute;
+      top: -11px;
+      left: 20px;
+      background: var(--bg-secondary);
+      padding: 0 0.75rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.25em;
+      color: var(--blood-red);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .dossier-table tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .dossier-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .dossier-table th,
+    .dossier-table td {
+      padding: 0.85rem 0.25rem;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .dossier-table th {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      width: 42%;
+      font-weight: 600;
+    }
+
+    .dossier-table td {
+      color: var(--text-primary);
+      font-weight: 400;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      background: rgba(198, 40, 61, 0.2);
+      border: 1px solid var(--blood-red);
+      color: #FF6B7E;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+    }
+
+    .about-narrative h3 {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 1.15rem;
+      text-transform: uppercase;
+    }
+
+    .about-narrative p {
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .traits-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+      list-style: none;
+      margin: 1.65rem 0 2rem;
+    }
+
+    .traits-list li {
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .traits-list li::before {
+      content: '✦';
+      color: var(--blood-red);
+      font-size: 0.8rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .philosophy-quote {
+      padding: 1.5rem 1.75rem;
+      background: linear-gradient(90deg, rgba(139, 30, 45, 0.16) 0%, rgba(23, 24, 32, 0.85) 100%);
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .philosophy-quote p {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.5;
+    }
+
+    .philosophy-quote cite {
+      font-style: normal;
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       8. SPECIAL ABILITIES & 5-SECOND PRECOGNITION SIMULATOR
+       ========================================================================== */
+    .precognition-console {
+      background: linear-gradient(145deg, #14151D 0%, #0C0D12 100%);
+      border: 1px solid var(--blood-red);
+      padding: 2.25rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(139, 30, 45, 0.2);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .precog-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--blood-red);
+      border: 1px solid var(--border-subtle);
+      padding: 0.28rem 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .precog-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .precog-info p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .precog-note {
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .precog-visualizer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: rgba(8, 9, 13, 0.8);
+      border: 1px solid var(--border-gold);
+      position: relative;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 4;
+    }
+
+    .timer-progress {
+      fill: none;
+      stroke: var(--blood-red);
+      stroke-width: 4;
+      stroke-dasharray: 427;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.1s linear, stroke 0.3s ease;
+    }
+
+    .timer-display {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .timer-seconds {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .timer-unit {
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .vision-readout {
+      min-height: 44px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--gold);
+      padding: 0 0.5rem;
+    }
+
+    /* 6 Abilities Grid */
+    .abilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .ability-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(189, 167, 124, 0.14);
+      padding: 2rem 1.75rem;
+      position: relative;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ability-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .ability-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--blood-red);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(198, 40, 61, 0.18);
+    }
+
+    .ability-card:hover::before {
+      opacity: 1;
+    }
+
+    .ability-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .ability-code {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      color: var(--blood-red);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .ability-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      background: rgba(8, 9, 13, 0.65);
+      transition: var(--transition-smooth);
+    }
+
+    .ability-card:hover .ability-icon {
+      border-color: var(--blood-red);
+      color: var(--blood-red);
+      box-shadow: 0 0 14px rgba(198, 40, 61, 0.35);
+    }
+
+    .ability-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+    }
+
+    .ability-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .ability-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       9. ACHIEVEMENTS & ANIMATED STATS
+       ========================================================================== */
+    .stats-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.75rem;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 1.85rem 1.25rem;
+      text-align: center;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .stat-box:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-number span {
+      color: var(--blood-red);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.85rem;
+    }
+
+    .commendation-card {
+      background: linear-gradient(155deg, var(--bg-card) 0%, #111218 100%);
+      border: 1px solid var(--border-gold);
+      padding: 2rem;
+      position: relative;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: var(--transition-smooth);
+    }
+
+    .commendation-card:hover {
+      border-color: var(--blood-red);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      transform: translateY(-4px);
+    }
+
+    .medal-emblem {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border: 1px solid var(--gold);
+      background: radial-gradient(circle, rgba(139, 30, 45, 0.35) 0%, #090A0E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--gold);
+      transform: rotate(45deg);
+      margin-top: 8px;
+    }
+
+    .medal-emblem span {
+      transform: rotate(-45deg);
+    }
+
+    .commendation-body {
+      flex: 1;
+    }
+
+    .commendation-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge-status,
+    .badge-threat {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      padding: 0.22rem 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .badge-status {
+      background: rgba(189, 167, 124, 0.12);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .badge-threat {
+      background: rgba(198, 40, 61, 0.18);
+      border: 1px solid var(--blood-red);
+      color: #FF7A8B;
+    }
+
+    .commendation-title {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .commendation-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .commendation-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       10. CASE FILES / INVESTIGATION GALLERY
+       ========================================================================== */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-dramatic);
+    }
+
+    .case-card:hover {
+      border-color: var(--blood-red);
+      transform: translateY(-6px);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(139, 30, 45, 0.22);
+    }
+
+    .case-visual {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background: #0B0C10;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .case-visual img,
+    .case-visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+
+    .case-card:hover .case-visual img,
+    .case-card:hover .case-visual svg {
+      transform: scale(1.05);
+    }
+
+    .case-stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 0.3rem 0.75rem;
+      border: 1.5px solid var(--blood-red);
+      background: rgba(8, 9, 13, 0.85);
+      color: var(--blood-red);
+      font-family: var(--font-heading);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .case-number-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(8, 9, 13, 0.88);
+      border-left: 2px solid var(--gold);
+      padding: 0.28rem 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .case-content {
+      padding: 1.85rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .case-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 1rem;
+      padding: 0.85rem;
+      background: rgba(8, 9, 13, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 1.1rem;
+      font-size: 0.8rem;
+    }
+
+    .case-spec-item span {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .case-spec-item strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .case-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       11. SKILLS & EXPERTISE (PROGRESS BARS)
+       ========================================================================== */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .skills-intro h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .skills-intro p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .clearance-seal {
+      padding: 1.35rem;
+      border: 1px solid var(--border-gold);
+      background: rgba(23, 24, 32, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .clearance-seal-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .clearance-seal-text strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+    }
+
+    .clearance-seal-text span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .skill-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1rem 1.25rem;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .skill-name {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .skill-percent {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--blood-red) 65%, var(--gold) 100%);
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       12. EQUIPMENT & INVENTORY
+       ========================================================================== */
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      padding: 1.65rem 1.25rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .item-card:hover {
+      border-color: var(--blood-red);
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.75);
+    }
+
+    .item-category {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blood-red);
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .item-illustration {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 30, 45, 0.22) 0%, rgba(8, 9, 13, 0.9) 75%);
+      border: 1px solid rgba(189, 167, 124, 0.28);
+      color: var(--gold);
+      transition: var(--transition-smooth);
+    }
+
+    .item-card:hover .item-illustration {
+      border-color: var(--blood-red);
+      color: #FFF;
+      box-shadow: 0 0 20px rgba(198, 40, 61, 0.35);
+    }
+
+    .item-name {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .item-desc {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       13. PERSONALITY & PHILOSOPHY
+       ========================================================================== */
+    .mindset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .mindset-pill {
+      background: var(--bg-card);
+      border: 1px solid rgba(189, 167, 124, 0.16);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition-smooth);
+    }
+
+    .mindset-pill:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .mindset-diamond {
+      width: 10px;
+      height: 10px;
+      background: var(--blood-red);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--blood-red);
+    }
+
+    .mindset-pill span {
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .quotes-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .quote-card {
+      background: linear-gradient(180deg, rgba(23, 24, 32, 0.9) 0%, rgba(12, 13, 18, 0.95) 100%);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem 1.75rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 3.2rem;
+      line-height: 0.8;
+      color: var(--blood-red);
+      opacity: 0.7;
+      margin-bottom: 0.75rem;
+    }
+
+    .quote-card blockquote {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .quote-card footer {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       14. CONTACT & CASE SUBMISSION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.8;
+      margin-bottom: 1.85rem;
+    }
+
+    .contact-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: var(--transition-smooth);
+    }
+
+    .social-link:hover {
+      border-color: var(--blood-red);
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+
+    .social-link span {
+      color: var(--gold);
+      font-size: 0.7rem;
+    }
+
+    .contact-form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2.35rem;
+      box-shadow: var(--shadow-dramatic);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #0C0D12;
+      border: 1px solid rgba(189, 167, 124, 0.22);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blood-red);
+      box-shadow: 0 0 0 2px rgba(198, 40, 61, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.76rem;
+      color: #FF6B7E;
+      margin-top: 0.38rem;
+    }
+
+    .form-group.has-error .form-control {
+      border-color: var(--blood-red);
+    }
+
+    .form-group.has-error .form-error {
+      display: block;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      display: none;
+      border-left: 3px solid var(--gold);
+      background: rgba(189, 167, 124, 0.08);
+      color: var(--text-primary);
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* ==========================================================================
+       15. FOOTER & BACK TO TOP
+       ========================================================================== */
+    .site-footer {
+      background: #050608;
+      border-top: 1px solid var(--border-subtle);
+      padding: 4rem 0 3rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-crest {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .footer-org {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-motto {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.14em;
+    }
+
+    .footer-classified {
+      color: var(--blood-red);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      font-size: 0.68rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      width: 44px;
+      height: 44px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 990;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: var(--transition-smooth);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      border-color: var(--blood-red);
+      background: var(--crimson);
+      color: #FFF;
+    }
+
+    /* ==========================================================================
+       16. CASE FILE MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 8, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #12131A;
+      border: 1px solid var(--blood-red);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 40px rgba(139, 30, 45, 0.3);
+      position: relative;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 1.65rem 2rem;
+      background: #0B0C10;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-kicker {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      color: var(--blood-red);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-close:hover {
+      border-color: var(--blood-red);
+      background: var(--crimson);
+      color: #FFF;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      padding: 1.15rem;
+      background: rgba(8, 9, 13, 0.7);
+      border: 1px solid rgba(189, 167, 124, 0.16);
+    }
+
+    .modal-meta-item span {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .modal-meta-item strong {
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .modal-section-label {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blood-red);
+      margin: 1.35rem 0 0.55rem;
+    }
+
+    .modal-text {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .modal-footer {
+      padding: 1.25rem 2rem;
+      background: #0B0C10;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .modal-seal {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .inventory-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .precognition-console,
+      .skills-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-portrait-wrap {
+        order: -1;
+      }
+
+      .hunter-frame {
+        max-width: 340px;
+      }
+
+      .abilities-grid,
+      .quotes-trio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats-ribbon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #090A0F;
+        border-left: 1px solid var(--border-subtle);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 2.5rem;
+        gap: 1.5rem;
+        transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 1001;
+        box-shadow: -20px 0 50px rgba(0, 0, 0, 0.9);
+      }
+
+      .nav-menu.open {
+        right: 0;
+      }
+
+      .nav-link {
+        font-size: 0.95rem;
+      }
+
+      .abilities-grid,
+      .achievements-grid,
+      .cases-grid,
+      .mindset-grid,
+      .quotes-trio {
+        grid-template-columns: 1fr;
+      }
+
+      .inventory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-status-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .traits-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 4.5rem 0;
+      }
+
+      .inventory-grid,
+      .stats-ribbon,
+      .social-links,
+      .modal-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .audio-label-text {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       18. PRINT-TO-PDF PERSONNEL DOSSIER STYLESHEET
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+
+      .navbar,
+      .hero-backdrop,
+      .film-grain,
+      .vignette-overlay,
+      #ambient-particles,
+      .custom-cursor-dot,
+      .custom-cursor-ring,
+      .back-to-top,
+      .precognition-console,
+      #contact,
+      .btn {
+        display: none !important;
+      }
+
+      section {
+        padding: 1.5rem 0 !important;
+        background: #FFFFFF !important;
+        border: none !important;
+      }
+
+      .section-title,
+      .hero-name,
+      .hero-name span,
+      .dossier-table th,
+      .dossier-table td,
+      .ability-title,
+      .commendation-title,
+      .case-title,
+      .skill-name,
+      .item-name,
+      p,
+      li {
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+      }
+
+      .dossier-card,
+      .ability-card,
+      .commendation-card,
+      .case-card,
+      .stat-box,
+      .item-card {
+        background: #F9F9F9 !important;
+        border: 1px solid #CCCCCC !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atmospheric Overlays & Ambient Particles -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       LOADING SCREEN
+       ======================================================================== -->
+  <div id="loader" role="status" aria-label="Loading Classified Personnel Dossier">
+    <svg class="loader-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="50" cy="50" r="45" stroke="#8B1E2D" stroke-width="1.5" stroke-dasharray="4 3" />
+      <polygon points="50,8 92,50 50,92 8,50" stroke="#BDA77C" stroke-width="1.4" />
+      <path d="M50 20V80M32 38H68" stroke="#C6283D" stroke-width="3" stroke-linecap="square" />
+      <circle cx="50" cy="38" r="5" fill="#050609" stroke="#BDA77C" stroke-width="1.5" />
+    </svg>
+    <div class="loader-title">Van Hellsing Division</div>
+    <div class="loader-sub">Decrypting Personnel File // SSS-01</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="Van Hellsing Paranormal Investigation Home">
+        <svg class="nav-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="32,3 61,32 32,61 3,32" stroke="#BDA77C" stroke-width="1.6" />
+          <path d="M32 13V51M20 25H44" stroke="#C6283D" stroke-width="2.6" />
+          <circle cx="32" cy="25" r="3.5" fill="#08090D" stroke="#BDA77C" stroke-width="1.4" />
+        </svg>
+        <div class="nav-logo-text">
+          <span class="nav-logo-main">VAN HELLSING</span>
+          <span class="nav-logo-sub">Paranormal Investigation</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#abilities" class="nav-link">Abilities</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#cases" class="nav-link">Case Files</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="audio-toggle" id="audioToggle" aria-pressed="false" title="Toggle Dark Gothic Ambient Drone">
+          <span class="audio-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="audio-label-text" id="audioLabel">Audio: Off</span>
+        </button>
+
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="blood-moon"></div>
+
+        <!-- Custom Gothic Castle Silhouette SVG -->
+        <svg class="castle-silhouette" viewBox="0 0 1440 420" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+          <path d="M0 420V350L65 340L110 355L175 320L240 345L310 315L380 335L450 305L530 330L610 295L670 315L710 255L722 255L722 215L732 160L742 215L742 255L768 255L775 190L785 120L795 190L802 255L830 265L838 205L850 140L862 205L870 265L900 260L908 175L922 85L936 175L944 260L978 270L986 215L998 155L1010 215L1018 270L1060 285L1072 230L1082 185L1092 230L1104 285L1165 305L1230 290L1300 320L1380 305L1440 325V420H0Z" fill="#050609" />
+          <!-- Lit Crimson Cathedral Windows -->
+          <rect x="782" y="205" width="6" height="16" rx="3" fill="#8B1E2D" opacity="0.8" />
+          <rect x="919" y="185" width="6" height="20" rx="3" fill="#C6283D" opacity="0.85" />
+          <rect x="919" y="215" width="6" height="16" rx="3" fill="#8B1E2D" opacity="0.65" />
+          <rect x="847" y="218" width="5" height="14" rx="2.5" fill="#8B1E2D" opacity="0.7" />
+        </svg>
+
+        <div class="hero-fog"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Identity & Tagline -->
+          <div class="hero-content">
+            <div class="classified-badge">
+              <span class="dot"></span>
+              <span>Classified Personnel File // Van Hellsing Division</span>
+            </div>
+
+            <h1 class="hero-name">
+              <span>RAQIY</span>
+              <span>VAN HELLSING</span>
+            </h1>
+
+            <div class="hero-role">Elite Paranormal Investigator</div>
+
+            <p class="hero-tagline">"I See What Comes Before It Happens."</p>
+
+            <p class="hero-desc">
+              An elite paranormal investigator specializing in supernatural entity tracking, paranormal containment, and high-risk spiritual investigations. Known across the division as <em>The Crimson Exorcist</em> and <em>The Five-Second Prophet</em>.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#about" class="btn btn-primary">Explore My Profile</a>
+              <a href="#cases" class="btn btn-outline">View Case Files</a>
+            </div>
+
+            <div class="hero-status-bar" aria-label="Operational Status Indicators">
+              <div class="status-item">
+                <span class="status-label">Current Status</span>
+                <span class="status-value">ACTIVE</span>
+              </div>
+              <div class="status-item">
+                <span class="status-label">Classification</span>
+                <span class="status-value">SSS-RANK</span>
+              </div>
+              <div class="status-item">
+                <span class="status-label">Specialization</span>
+                <span class="status-value">PARANORMAL HUNTING</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Stylized Gothic Hunter Dossier Portrait -->
+          <div class="hero-portrait-wrap">
+            <div class="hunter-frame">
+              <div class="hunter-canvas">
+                <!-- Bespoke Dark Gothic Hunter Silhouette & Occult Geometry Artwork -->
+                <svg class="hunter-svg-art" viewBox="0 0 400 530" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized dark gothic silhouette portrait of Raqiy Van Hellsing beneath a crimson occult halo">
+                  <defs>
+                    <radialGradient id="crimsonHalo" cx="50%" cy="32%" r="42%">
+                      <stop offset="0%" stop-color="#C6283D" stop-opacity="0.55" />
+                      <stop offset="55%" stop-color="#8B1E2D" stop-opacity="0.2" />
+                      <stop offset="100%" stop-color="#08090D" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="coatGrad" x1="200" y1="160" x2="200" y2="520" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1A1B24" />
+                      <stop offset="50%" stop-color="#0D0E13" />
+                      <stop offset="100%" stop-color="#06070A" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Crimson Halo & Occult Astrolabe -->
+                  <circle cx="200" cy="175" r="155" fill="url(#crimsonHalo)" />
+                  <circle cx="200" cy="175" r="112" stroke="#BDA77C" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 4" />
+                  <circle cx="200" cy="175" r="92" stroke="#C6283D" stroke-opacity="0.45" stroke-width="1.2" />
+                  <polygon points="200,68 307,175 200,282 93,175" stroke="#BDA77C" stroke-opacity="0.24" stroke-width="1" />
+
+                  <!-- Gothic Cathedral Arch Lines -->
+                  <path d="M55 520V210C55 110 200 42 200 42C200 42 345 110 345 210V520" stroke="#8B1E2D" stroke-opacity="0.28" stroke-width="1.2" />
+
+                  <!-- Hunter Silhouette (High-Collar Gothic Trench Coat & Fedora/Hooded Profile) -->
+                  <path d="M126 142C145 124 255 124 274 142L294 152L248 158C244 185 226 205 200 205C174 205 156 185 152 158L106 152L126 142Z" fill="#090A0E" stroke="#BDA77C" stroke-opacity="0.35" stroke-width="1" />
+                  <path d="M156 138C162 104 238 104 244 138H156Z" fill="#0B0C11" stroke="#8B1E2D" stroke-opacity="0.45" stroke-width="1" />
+
+                  <!-- Glowing Crimson Precognition Eye Glimmer -->
+                  <ellipse cx="184" cy="172" rx="6" ry="2.2" fill="#C6283D" />
+                  <circle cx="184" cy="172" r="1.5" fill="#FFF" />
+
+                  <!-- High Trench Coat Collar & Flowing Mantle -->
+                  <path d="M148 205L172 232L200 218L228 232L252 205L318 248L348 525H52L82 248L148 205Z" fill="url(#coatGrad)" stroke="#8B1E2D" stroke-opacity="0.4" stroke-width="1.2" />
+
+                  <!-- Coat Lapels & Silver Cross Emblem -->
+                  <path d="M172 232L200 325L228 232" stroke="#BDA77C" stroke-opacity="0.32" stroke-width="1.2" />
+                  <path d="M200 250V292M187 264H213" stroke="#BDA77C" stroke-width="2" />
+                </svg>
+
+                <div class="hunter-dossier-overlay">
+                  <div class="dossier-id">AGENT REGISTRY // VH-SSS-019</div>
+                  <div style="font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.14em; color: var(--text-primary);">
+                    VAN HELLSING'S LAST HUNTER
+                  </div>
+                  <div class="dossier-epithets">
+                    <span class="epithet-tag">The Crimson Exorcist</span>
+                    <span class="epithet-tag">Five-Second Prophet</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT ME / PERSONNEL DOSSIER
+         ====================================================================== -->
+    <section id="about" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Personnel File // 01</div>
+          <h2 class="section-title">Investigator Profile</h2>
+          <p class="section-subtitle">"Some Hunt Monsters. I Hunt What Shouldn't Exist."</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Structured Dossier Table -->
+          <div class="dossier-card reveal">
+            <table class="dossier-table" aria-label="Personnel Dossier Metadata">
+              <tbody>
+                <tr>
+                  <th>Full Name</th>
+                  <td>Raqiy Van Hellsing</td>
+                </tr>
+                <tr>
+                  <th>Age</th>
+                  <td>19 Years Old</td>
+                </tr>
+                <tr>
+                  <th>Occupation</th>
+                  <td>Elite Paranormal Investigator &amp; Ghost Hunter</td>
+                </tr>
+                <tr>
+                  <th>Affiliation</th>
+                  <td>Van Hellsing Paranormal Investigation Division</td>
+                </tr>
+                <tr>
+                  <th>Investigation Rank</th>
+                  <td><span class="rank-pill">SSS-CLASS INVESTIGATOR</span></td>
+                </tr>
+                <tr>
+                  <th>Specialization</th>
+                  <td>Ghost Hunting &amp; Supernatural Containment</td>
+                </tr>
+                <tr>
+                  <th>Field Experience</th>
+                  <td>7 Years of Active Paranormal Investigation</td>
+                </tr>
+                <tr>
+                  <th>Operational Status</th>
+                  <td style="color: #7CE39B; font-weight: 600;">● ACTIVE — DEPLOYMENT READY</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Right Column: Narrative, Traits & Philosophy -->
+          <div class="about-narrative reveal reveal-delay-1">
+            <h3>The Last Heir of the Van Hellsing Legacy</h3>
+            <p>
+              At nineteen years of age, <strong>Raqiy Van Hellsing</strong> stands as the highest-ranked field operative within the <em>Van Hellsing Paranormal Investigation Division</em>. Inducted into occult fieldwork at twelve, he has spent seven relentless years neutralizing hostile apparitions, sealing cursed anomalies, and reconstructing events that defy conventional explanation.
+            </p>
+            <p>
+              Unlike traditional exorcists who rely solely on brute spiritual force, Raqiy approaches every haunting as an intricate tactical puzzle. Blessed—and burdened—with <strong>Precognition</strong>, a supernatural perception granting him an exact five-second glimpse into the immediate future, he dissects the behavioral patterns of high-tier entities before they strike. Even in the presence of S-Rank malevolent spirits, his composure remains unshaken.
+            </p>
+
+            <ul class="traits-list" aria-label="Psychological Evaluation Traits">
+              <li>Calm and composed under extreme pressure</li>
+              <li>Highly observant and deeply analytical</li>
+              <li>Methodical, strategic battlefield thinker</li>
+              <li>Quietly confident without reckless arrogance</li>
+              <li>Rapidly adaptable to unpredictable anomalies</li>
+              <li>Exceptional 360-degree situational awareness</li>
+              <li>Never acts before evaluating every variable</li>
+              <li>Unwavering spiritual discipline</li>
+            </ul>
+
+            <blockquote class="philosophy-quote">
+              <p>"Fear is not the absence of courage. It is the recognition of danger without surrendering to it."</p>
+              <cite>— Personal Field Doctrine // Raqiy Van Hellsing</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SPECIAL ABILITIES & 5-SECOND PRECOGNITION SIMULATOR
+         ====================================================================== -->
+    <section id="abilities">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-kicker">Anomalous Classification // 02</div>
+          <h2 class="section-title">Supernatural Capabilities</h2>
+          <p class="section-subtitle">Documented paranormal faculties verified by Division Oversight</p>
+          <div class="gothic-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <!-- Interactive 5-Second Future Vision Console -->
+        <div class="precognition-console reveal" aria-label="Five-Second Future Vision Interactive Simulation">
+          <div class="precog-info">
+            <span class="precog-badge">Signature Ability // 01 — Simulation</span>
+            <h3>Five-Second Future Vision</h3>
+            <p>
+              Activate the temporal perception simulator to experience how Raqiy anticipates an incoming paranormal strike five seconds before manifestation. Each cycle projects a tactical threat trajectory and recommended counter-maneuver.
+            </p>
+            <button type="button" class="btn btn-primary" id="triggerPrecogBtn">
+              Initiate 5-Second Vision
+            </button>
+            <p class="precog-note">
+              * Interactive visual simulation for conceptual demonstration only; does not perform real-world prediction.
+            </p>
+          </div>
+
+          <div class="precog-visualizer">
+            <div class="timer-ring-wrap">
+              <svg class="timer-svg" viewBox="0 0 150 150" aria-hidden="true">
+                <circle class="timer-track" cx="75" cy="75" r="68" />
+                <circle class="timer-progress" id="precogRing" cx="75" cy="75" r="68" />
+              </svg>
+              <div class="timer-display">
+                <div class="timer-seconds" id="precogCounter">5.0s</div>
+                <div class="timer-unit" id="precogState">STANDBY</div>
+              </div>
+            </div>
+            <div class="vision-readout" id="precogReadout" aria-live="polite">
+              "Awaiting neural focus to project +5.0s temporal horizon..."
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Ability Cards Grid -->
+        <div class="abilities-grid">
+          <!-- Ability 01 -->
+          <article class="ability-card reveal">
+            <div class="ability-top">
+              <span class="ability-code">Ability 01 // Primary</span>
+              <div class="ability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="ability-title">Precognition</h3>
+            <div class="ability-sub">Five-Second Future Vision</div>
+            <p class="ability-desc">
+              Grants an exact five-second glimpse into probable future events. Allows Raqiy to read shifting environments, anticipate sudden entity lunges, and execute decisive countermeasures before a threat materializes.
+            </p>
+          </article>
+
+          <!-- Ability 02 -->
+          <article class="ability-card reveal reveal-delay-1">
+            <div class="ability-top">
+              <span class="ability-code">Ability 02 // Sensory</span>
+              <div class="ability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="ability-title">Enhanced Perception</h3>
+            <div class="ability-sub">Micro-Anomaly Observation</div>
+            <p class="ability-desc">
+              Hyper-refined environmental awareness capable of registering subtle shifts in barometric pressure, shadow distortion, temperature drops, and unnatural spatial irregularities invisible to ordinary eyes.
+            </p>
+          </article>
+
+          <!-- Ability 03 -->
+          <article class="ability-card reveal reveal-delay-2">
+            <div class="ability-top">
+              <span class="ability-code">Ability 03 // Resonance</span>
+              <div class="ability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="ability-title">Paranormal Detection</h3>
+            <div class="ability-sub">Ethereal Signature Sensing</div>
+            <p class="ability-desc">
+              Identifies concealed supernatural presences through residual spiritual energy, astral interference, and spectral frequency fluctuations even when an entity masks its physical form.
+            </p>
+          </article>
+
+          <!-- Ability 04 -->
+          <article class="ability-card reveal">
+            <div class="ability-top">
+              <span class="ability-code">Ability 04 // Fortitude</span>
+              <div class="ability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="ability-title">Spiritual Resistance</h3>
+            <div class="ability-sub">Psychic &amp; Curse Immunity</div>
+            <p class="ability-desc">
+              Fortified mental and spiritual barrier that repels auditory hallucinations, possession attempts, fear-inducing auras, and psychological corruption emitted by high-ranking entities.
+            </p>
+          </article>
+
+          <!-- Ability 05 -->
+          <article class="ability-card reveal reveal-delay-1">
+            <div class="ability-top">
+              <span class="ability-code">Ability 05 // Pursuit</span>
+              <div class="ability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <polygon points="12 2 19 21 12 17 5 21 12 2" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="ability-title">Advanced Tracking</h3>
+            <div class="ability-sub">Spectral Trail Reconstruction</div>
+            <p class="ability-desc">
+              Traces fading ethereal footprints, deciphers manifestation cycles, and pinpoints hidden lairs or cursed anchors across sprawling urban ruins and isolated rural territories.
+            </p>
+          </article>
+
+          <!-- Ability 06 -->
+          <article class="ability-card reveal reveal-delay-2">
+            <div class="ability-top">
+              <span class="ability-code">Ability 06 // Command</span>
+              <div class="ability-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="ability-title">Tactical Intelligence</h3>
+            <div class="ability-sub">Rapid Threat Synthesis</div>
+            <p class="ability-desc">
+              Synthesizes historical occult lore with real-time combat data to formulate airtight containment traps and extermination protocols under lethal time constraints.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ACHIEVEMENTS / LEGENDARY HUNTING RECORDS
+         ====================================================================== -->
+    <section id="achievements" class="section-alt">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-kicker">Division Commendations // 03</div>
+          <h2 class="section-title">Legendary Hunting Records</h2>
+          <p class="section-subtitle">Verified field operations etched into the Van Hellsing Hall of Records</p>
+          <div class="gothic-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <!-- Animated Counters Ribbon -->
+        <div class="stats-ribbon reveal" id="statsRibbon">
+          <div class="stat-box">
+            <div class="stat-number"><span class="counter" data-target="1000" data-suffix="+">0</span></div>
+            <div class="stat-label">Tuyul Hunted</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number"><span class="counter" data-target="1" data-suffix="">0</span></div>
+            <div class="stat-label">Kuyang Captured</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number"><span class="counter" data-target="1" data-suffix="">0</span></div>
+            <div class="stat-label">Crimson Kuntilanak Hunted</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number"><span class="counter" data-target="100" data-suffix="%">0</span></div>
+            <div class="stat-label">Mission Completion Rate</div>
+          </div>
+        </div>
+
+        <!-- 4 Achievement Commendations -->
+        <div class="achievements-grid">
+          <article class="commendation-card reveal">
+            <div class="medal-emblem" aria-hidden="true"><span>I</span></div>
+            <div class="commendation-body">
+              <div class="commendation-meta">
+                <span class="badge-status">Status: Completed</span>
+                <span class="badge-threat">Threat Level: S-Rank</span>
+              </div>
+              <h3 class="commendation-title">01. The Crimson Kuntilanak</h3>
+              <div class="commendation-subtitle">Title: Crimson Entity Eliminator</div>
+              <p class="commendation-desc">
+                Successfully tracked, cornered, and eliminated a Crimson Kuntilanak—an apex malevolent entity notorious for extreme aggression, sonic paralysis, and lethal territorial hostility.
+              </p>
+            </div>
+          </article>
+
+          <article class="commendation-card reveal reveal-delay-1">
+            <div class="medal-emblem" aria-hidden="true"><span>II</span></div>
+            <div class="commendation-body">
+              <div class="commendation-meta">
+                <span class="badge-status">Status: Captured</span>
+                <span class="badge-threat">Threat Level: A-Rank</span>
+              </div>
+              <h3 class="commendation-title">02. The Kuyang Capture</h3>
+              <div class="commendation-subtitle">Title: Supernatural Entity Containment</div>
+              <p class="commendation-desc">
+                Executed a precision nocturnal interception to capture a nocturnal Kuyang intact for Division study, utilizing predictive trap placement and silent aerial trajectory mapping.
+              </p>
+            </div>
+          </article>
+
+          <article class="commendation-card reveal">
+            <div class="medal-emblem" aria-hidden="true"><span>III</span></div>
+            <div class="commendation-body">
+              <div class="commendation-meta">
+                <span class="badge-status">Status: Completed</span>
+                <span class="badge-threat">Threat Level: Mass Encounter</span>
+              </div>
+              <h3 class="commendation-title">03. The Thousand Tuyul Incident</h3>
+              <div class="commendation-subtitle">Title: Mass Paranormal Extermination Record</div>
+              <p class="commendation-desc">
+                Neutralized 1,000 Tuyul entities within a single 24-hour operational window—an unprecedented solo containment record in the history of the Van Hellsing Division.
+              </p>
+            </div>
+          </article>
+
+          <article class="commendation-card reveal reveal-delay-1">
+            <div class="medal-emblem" aria-hidden="true"><span>IV</span></div>
+            <div class="commendation-body">
+              <div class="commendation-meta">
+                <span class="badge-status">Status: Completed</span>
+                <span class="badge-threat">Threat Level: Unknown</span>
+              </div>
+              <h3 class="commendation-title">04. The Unrecorded Survivor</h3>
+              <div class="commendation-subtitle">Title: Unknown Entity Encounter</div>
+              <p class="commendation-desc">
+                Survived and resolved a deep-zone investigation involving an unindexed paranormal phenomenon beyond existing Division taxonomy, returning with vital empirical logs.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CASE FILES / SECRET INVESTIGATION ARCHIVE
+         ====================================================================== -->
+    <section id="cases">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-kicker">Restricted Vault // 04</div>
+          <h2 class="section-title">Classified Case Files</h2>
+          <p class="section-subtitle">Select an archived operation dossier to inspect full tactical debriefings</p>
+          <div class="gothic-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="cases-grid">
+          <!-- CASE #001 -->
+          <article class="case-card reveal">
+            <div class="case-visual">
+              <svg viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gothic abandoned estate under crimson mist for Case 001">
+                <rect width="600" height="260" fill="#0A0B0F" />
+                <circle cx="465" cy="68" r="46" fill="#8B1E2D" opacity="0.55" />
+                <path d="M0 260V170L95 145L150 95L210 145L290 130L355 75L425 135L510 150L600 180V260H0Z" fill="#12131A" />
+                <path d="M148 95V175M138 115H158" stroke="#C6283D" stroke-width="2" opacity="0.7" />
+                <rect x="348" y="110" width="12" height="28" rx="6" fill="#C6283D" opacity="0.6" />
+                <path d="M0 220Q150 195 300 220T600 215V260H0Z" fill="#07080B" />
+              </svg>
+              <span class="case-stamp">COMPLETED</span>
+              <span class="case-number-tag">CASE #001</span>
+            </div>
+            <div class="case-content">
+              <h3 class="case-title">CASE #001 — THE CRIMSON WIDOW</h3>
+              <div class="case-specs">
+                <div class="case-spec-item"><span>Target</span><strong>Kuntilanak Merah</strong></div>
+                <div class="case-spec-item"><span>Classification</span><strong>S-RANK</strong></div>
+                <div class="case-spec-item"><span>Location</span><strong>Abandoned Residential Area</strong></div>
+                <div class="case-spec-item"><span>Outcome</span><strong>Entity Successfully Hunted</strong></div>
+              </div>
+              <p class="case-excerpt">
+                An abandoned colonial housing sector plagued by blood-red mist and lethal nocturnal manifestations. Neutralized using five-second precognitive interception and Crimson Seal binding.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm view-case-btn" data-case="case1">
+                View Details
+              </button>
+            </div>
+          </article>
+
+          <!-- CASE #002 -->
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-visual">
+              <svg viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dark forest canopy and eerie red glow for Case 002">
+                <rect width="600" height="260" fill="#090A0E" />
+                <circle cx="145" cy="75" r="38" fill="#BDA77C" opacity="0.18" />
+                <path d="M0 260L40 120L80 260M70 260L125 90L175 260M420 260L475 85L530 260M500 260L555 115L600 260" fill="#111219" />
+                <path d="M235 125C265 105 335 105 365 125C340 145 260 145 235 125Z" stroke="#C6283D" stroke-width="1.5" opacity="0.7" />
+                <circle cx="300" cy="125" r="6" fill="#C6283D" />
+                <path d="M0 225Q300 205 600 230V260H0Z" fill="#06070A" />
+              </svg>
+              <span class="case-stamp" style="color: var(--gold); border-color: var(--gold);">CAPTURED</span>
+              <span class="case-number-tag">CASE #002</span>
+            </div>
+            <div class="case-content">
+              <h3 class="case-title">CASE #002 — THE FLYING PREDATOR</h3>
+              <div class="case-specs">
+                <div class="case-spec-item"><span>Target</span><strong>Kuyang</strong></div>
+                <div class="case-spec-item"><span>Classification</span><strong>A-RANK</strong></div>
+                <div class="case-spec-item"><span>Location</span><strong>Remote Village</strong></div>
+                <div class="case-spec-item"><span>Outcome</span><strong>Entity Successfully Contained</strong></div>
+              </div>
+              <p class="case-excerpt">
+                High-speed nocturnal predator terrorizing an isolated mountain settlement. Tracked via spectral residue and captured alive inside a consecrated containment perimeter.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm view-case-btn" data-case="case2">
+                View Details
+              </button>
+            </div>
+          </article>
+
+          <!-- CASE #003 -->
+          <article class="case-card reveal">
+            <div class="case-visual">
+              <svg viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Swarm of shadowy silhouettes in twilight ruins for Case 003">
+                <rect width="600" height="260" fill="#0B0C11" />
+                <g opacity="0.65" fill="#181922" stroke="#8B1E2D" stroke-width="0.8">
+                  <circle cx="120" cy="165" r="14" /><circle cx="165" cy="150" r="12" /><circle cx="215" cy="172" r="15" />
+                  <circle cx="270" cy="145" r="13" /><circle cx="325" cy="168" r="16" /><circle cx="380" cy="152" r="12" />
+                  <circle cx="435" cy="170" r="14" /><circle cx="485" cy="158" r="11" />
+                </g>
+                <line x1="60" y1="65" x2="540" y2="65" stroke="#BDA77C" stroke-opacity="0.22" stroke-dasharray="6 6" />
+                <path d="M0 215H600V260H0Z" fill="#07080B" />
+              </svg>
+              <span class="case-stamp">COMPLETED</span>
+              <span class="case-number-tag">CASE #003</span>
+            </div>
+            <div class="case-content">
+              <h3 class="case-title">CASE #003 — THE THOUSAND SHADOWS</h3>
+              <div class="case-specs">
+                <div class="case-spec-item"><span>Target</span><strong>1,000 Tuyul</strong></div>
+                <div class="case-spec-item"><span>Classification</span><strong>MASS ENCOUNTER</strong></div>
+                <div class="case-spec-item"><span>Duration</span><strong>24 HOURS</strong></div>
+                <div class="case-spec-item"><span>Outcome</span><strong>All Targets Hunted</strong></div>
+              </div>
+              <p class="case-excerpt">
+                An unprecedented convergence of one thousand Tuyul entities bound to a corrupted merchant syndicate. Systematically dismantled and purged within a single 24-hour sweep.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm view-case-btn" data-case="case3">
+                View Details
+              </button>
+            </div>
+          </article>
+
+          <!-- CASE #004 -->
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-visual">
+              <svg viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract occult geometric anomaly for Case 004">
+                <rect width="600" height="260" fill="#08090D" />
+                <circle cx="300" cy="130" r="85" stroke="#8B1E2D" stroke-width="1.2" stroke-dasharray="4 4" />
+                <circle cx="300" cy="130" r="54" stroke="#BDA77C" stroke-width="1" />
+                <polygon points="300,52 378,130 300,208 222,130" stroke="#C6283D" stroke-width="1.4" />
+                <circle cx="300" cy="130" r="10" fill="#C6283D" opacity="0.8" />
+              </svg>
+              <span class="case-stamp">COMPLETED</span>
+              <span class="case-number-tag">CASE #004</span>
+            </div>
+            <div class="case-content">
+              <h3 class="case-title">CASE #004 — THE UNKNOWN PRESENCE</h3>
+              <div class="case-specs">
+                <div class="case-spec-item"><span>Target</span><strong>Unidentified Entity</strong></div>
+                <div class="case-spec-item"><span>Classification</span><strong>UNKNOWN</strong></div>
+                <div class="case-spec-item"><span>Clearance</span><strong>EYES ONLY</strong></div>
+                <div class="case-spec-item"><span>Outcome</span><strong>Investigation Concluded</strong></div>
+              </div>
+              <p class="case-excerpt">
+                A spatial-temporal distortion emitting non-standard spiritual frequencies. Resolved through disciplined observation, Grimoire cross-referencing, and zero casualties.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm view-case-btn" data-case="case4">
+                View Details
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SKILLS & EXPERTISE
+         ====================================================================== -->
+    <section id="skills" class="section-alt">
+      <div class="container">
+        <div class="skills-layout">
+          <div class="skills-intro reveal">
+            <div class="section-kicker">Tactical Metrics // 05</div>
+            <h2 class="section-title" style="margin-bottom: 1rem;">Field Expertise</h2>
+            <p>
+              Every operative within the Van Hellsing Division undergoes rigorous annual evaluation across analytical deduction, occult scholarship, threat containment, and anomalous perception.
+            </p>
+            <div class="clearance-seal">
+              <svg class="clearance-seal-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <polygon points="24,3 45,24 24,45 3,24" />
+                <circle cx="24" cy="24" r="9" />
+                <path d="M24 11V37M11 24H37" stroke="#C6283D" />
+              </svg>
+              <div class="clearance-seal-text">
+                <strong>DIVISION AUDIT VERIFIED</strong>
+                <span>Composite Field Efficiency Rating: 97.0% (Apex Tier)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-bars reveal reveal-delay-1" id="skillBarsContainer">
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Paranormal Investigation</span>
+                <span class="skill-percent">98%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="98%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Threat Assessment</span>
+                <span class="skill-percent">97%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="97%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Tactical Planning</span>
+                <span class="skill-percent">96%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="96%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Entity Tracking</span>
+                <span class="skill-percent">95%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Occult Knowledge</span>
+                <span class="skill-percent">94%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="94%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Situational Awareness</span>
+                <span class="skill-percent">99%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="99%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Future Perception</span>
+                <span class="skill-percent">100%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-width="100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EQUIPMENT & INVENTORY
+         ====================================================================== -->
+    <section id="equipment">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-kicker">Standard Issue Arsenal // 06</div>
+          <h2 class="section-title">Equipment &amp; Inventory</h2>
+          <p class="section-subtitle">Consecrated relics and specialized field instruments carried on active deployment</p>
+          <div class="gothic-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="inventory-grid">
+          <!-- Item 01 -->
+          <article class="item-card reveal">
+            <span class="item-category">Spiritual Relic</span>
+            <div class="item-illustration" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2v20M7 7h10" />
+                <circle cx="12" cy="7" r="2" />
+              </svg>
+            </div>
+            <h3 class="item-name">Van Hellsing Holy Cross</h3>
+            <p class="item-desc">
+              A consecrated silver cross bearing the Van Hellsing crest, serving as both spiritual ward and operative insignia.
+            </p>
+          </article>
+
+          <!-- Item 02 -->
+          <article class="item-card reveal reveal-delay-1">
+            <span class="item-category">Sensor Apparatus</span>
+            <div class="item-illustration" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <h3 class="item-name">Spectral Detector</h3>
+            <p class="item-desc">
+              Precision arcane-acoustic instrument calibrated to measure ethereal density and anomalous electromagnetic shifts.
+            </p>
+          </article>
+
+          <!-- Item 03 -->
+          <article class="item-card reveal reveal-delay-2">
+            <span class="item-category">Archive Codex</span>
+            <div class="item-illustration" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                <path d="M12 6v6M9 9h6" />
+              </svg>
+            </div>
+            <h3 class="item-name">Classified Grimoire</h3>
+            <p class="item-desc">
+              Leather-bound compendium cataloging entity taxonomies, banishment sigils, and centuries of Division field notes.
+            </p>
+          </article>
+
+          <!-- Item 04 -->
+          <article class="item-card reveal">
+            <span class="item-category">Containment Artifact</span>
+            <div class="item-illustration" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <polygon points="12 2 22 12 12 22 2 12 12 2" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </div>
+            <h3 class="item-name">Crimson Seal</h3>
+            <p class="item-desc">
+              Engraved obsidian-and-crimson talisman designed to anchor and immobilize high-threat apparitions during capture.
+            </p>
+          </article>
+
+          <!-- Item 05 -->
+          <article class="item-card reveal reveal-delay-1">
+            <span class="item-category">Field Documentation</span>
+            <div class="item-illustration" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="6" width="18" height="14" rx="2" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="12" y1="11" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3 class="item-name">Investigation Kit</h3>
+            <p class="item-desc">
+              Tactical satchel containing sample vials, silver chalk, thermal plates, and encrypted archival logbooks.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PERSONALITY & PHILOSOPHY
+         ====================================================================== -->
+    <section id="philosophy" class="section-alt">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-kicker">Psychological Profile // 07</div>
+          <h2 class="section-title">Personality &amp; Philosophy</h2>
+          <p class="section-subtitle">The discipline behind the blade and the five-second horizon</p>
+          <div class="gothic-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="mindset-grid reveal">
+          <div class="mindset-pill"><span class="mindset-diamond"></span><span>Calm Under Pressure</span></div>
+          <div class="mindset-pill"><span class="mindset-diamond"></span><span>Observant Mind</span></div>
+          <div class="mindset-pill"><span class="mindset-diamond"></span><span>Strategic Thinking</span></div>
+          <div class="mindset-pill"><span class="mindset-diamond"></span><span>Fearless Determination</span></div>
+          <div class="mindset-pill"><span class="mindset-diamond"></span><span>Independent</span></div>
+          <div class="mindset-pill"><span class="mindset-diamond"></span><span>Analytical</span></div>
+        </div>
+
+        <div class="quotes-trio">
+          <div class="quote-card reveal">
+            <div>
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <blockquote>Monsters are frightening only until you understand them.</blockquote>
+            </div>
+            <footer>// Axiom 01 — Tactical Comprehension</footer>
+          </div>
+
+          <div class="quote-card reveal reveal-delay-1">
+            <div>
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <blockquote>Five seconds are all I need to change the outcome.</blockquote>
+            </div>
+            <footer>// Axiom 02 — Temporal Precision</footer>
+          </div>
+
+          <div class="quote-card reveal reveal-delay-2">
+            <div>
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <blockquote>The unknown is not something I fear. It is something I investigate.</blockquote>
+            </div>
+            <footer>// Axiom 03 — The Investigator's Oath</footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT / CASE SUBMISSION
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Secure Dispatch // 08</div>
+          <h2 class="section-title">Have An Unexplained Case?</h2>
+          <p class="section-subtitle">Direct encrypted channel to the Van Hellsing Investigation Division</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Direct Actions & External Channels -->
+          <div class="contact-info reveal">
+            <h3>Submit a Paranormal Report</h3>
+            <p>
+              Have you encountered something that cannot be explained? Submit your paranormal report using the encrypted dispatch form or contact the Van Hellsing Investigation Division directly. You may also export an official print-ready Personnel Dossier for archival review.
+            </p>
+
+            <div class="contact-cta-group">
+              <a href="#contactForm" class="btn btn-primary">Contact The Investigator</a>
+              <button type="button" class="btn btn-outline" id="downloadCvBtn">
+                Download Personnel CV (PDF)
+              </button>
+            </div>
+
+            <div style="font-family: var(--font-heading); font-size: 0.74rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.85rem;">
+              Verified Division Channels
+            </div>
+
+            <div class="social-links">
+              <a href="https://instagram.com/raqiy.vanhellsing" target="_blank" rel="noopener noreferrer" class="social-link">
+                Instagram <span>@raqiy.vanhellsing ↗</span>
+              </a>
+              <a href="https://linkedin.com/in/raqiy-van-hellsing" target="_blank" rel="noopener noreferrer" class="social-link">
+                LinkedIn <span>/in/raqiy-van-hellsing ↗</span>
+              </a>
+              <a href="https://github.com/raqiy-vanhellsing" target="_blank" rel="noopener noreferrer" class="social-link">
+                GitHub <span>/raqiy-vanhellsing ↗</span>
+              </a>
+              <a href="mailto:raqiy.vanhellsing@vh-division.org" class="social-link">
+                Email <span>Direct Dispatch ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Mailto Dispatch Form -->
+          <div class="contact-form-box reveal reveal-delay-1">
+            <form id="contactForm" novalidate>
+              <div class="form-group" id="groupName">
+                <label for="senderName" class="form-label">Operative / Witness Name *</label>
+                <input type="text" id="senderName" name="name" class="form-control" placeholder="Enter your full name" required />
+                <div class="form-error">Please enter your name (minimum 2 characters).</div>
+              </div>
+
+              <div class="form-group" id="groupEmail">
+                <label for="senderEmail" class="form-label">Return Email Address *</label>
+                <input type="email" id="senderEmail" name="email" class="form-control" placeholder="witness@domain.com" required />
+                <div class="form-error">Please enter a valid email address.</div>
+              </div>
+
+              <div class="form-group" id="groupSubject">
+                <label for="caseSubject" class="form-label">Case Classification / Subject *</label>
+                <input type="text" id="caseSubject" name="subject" class="form-control" placeholder="e.g., Unexplained Entity Sighting — Sector 04" required />
+                <div class="form-error">Please provide a subject or case classification.</div>
+              </div>
+
+              <div class="form-group" id="groupMessage">
+                <label for="caseMessage" class="form-label">Incident Details &amp; Coordinates *</label>
+                <textarea id="caseMessage" name="message" class="form-control" placeholder="Describe the anomaly, time of occurrence, and exact location..." required></textarea>
+                <div class="form-error">Please provide incident details (minimum 15 characters).</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Transmit via Email Client
+              </button>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <svg class="footer-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="32,3 61,32 32,61 3,32" stroke="#BDA77C" stroke-width="1.5" />
+        <path d="M32 13V51M20 25H44" stroke="#C6283D" stroke-width="2.4" />
+      </svg>
+
+      <div class="footer-org">VAN HELLSING PARANORMAL INVESTIGATION DIVISION</div>
+      <div class="footer-motto">"Not Every Shadow Is Empty."</div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raqiy Van Hellsing. All Rights Reserved.</span>
+        <span class="footer-classified">CLASSIFIED PERSONNEL PROFILE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Scroll back to top" title="Return to Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- ========================================================================
+       CASE FILE DETAILS MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="modalKicker">CLASSIFIED FILE</div>
+          <h3 class="modal-title" id="modalTitle">CASE DETAILS</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close Case Dossier">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-grid" id="modalMetaGrid"></div>
+
+        <div class="modal-section-label">Incident Briefing &amp; Threat Profile</div>
+        <p class="modal-text" id="modalBriefing"></p>
+
+        <div class="modal-section-label">Tactical Execution &amp; Precognition Log</div>
+        <p class="modal-text" id="modalTactics"></p>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-seal">VERIFIED BY VAN HELLSING ARCHIVE</span>
+        <button type="button" class="btn btn-outline btn-sm" id="modalDoneBtn">Close Dossier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (ALL INTERACTIVE SYSTEMS)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. LOADING SCREEN DISMISSAL
+         ---------------------------------------------------------------------- */
+      const loader = document.getElementById('loader');
+      window.setTimeout(() => {
+        loader.classList.add('hidden');
+      }, 1250);
+
+      /* ----------------------------------------------------------------------
+         2. SUBTLE AMBIENT ASH / MIST PARTICLES (CANVAS)
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('ambient-particles');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const particleCount = Math.min(48, Math.floor(window.innerWidth / 28));
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.6 + 0.5,
+          speedY: -(Math.random() * 0.28 + 0.08),
+          speedX: (Math.random() - 0.5) * 0.22,
+          alpha: Math.random() * 0.45 + 0.1,
+          isCrimson: Math.random() > 0.72
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.y += p.speedY;
+          p.x += p.speedX;
+
+          if (p.y < -5) {
+            p.y = canvas.height + 5;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -5) p.x = canvas.width + 5;
+          if (p.x > canvas.width + 5) p.x = -5;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.isCrimson
+            ? `rgba(198, 40, 61, ${p.alpha})`
+            : `rgba(189, 167, 124, ${p.alpha * 0.75})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      /* ----------------------------------------------------------------------
+         3. CUSTOM DESKTOP CURSOR
+         ---------------------------------------------------------------------- */
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.left = `${mouseX}px`;
+          cursorDot.style.top = `${mouseY}px`;
+        });
+
+        function renderCursorRing() {
+          ringX += (mouseX - ringX) * 0.18;
+          ringY += (mouseY - ringY) * 0.18;
+          cursorRing.style.left = `${ringX}px`;
+          cursorRing.style.top = `${ringY}px`;
+          requestAnimationFrame(renderCursorRing);
+        }
+        renderCursorRing();
+
+        const interactiveEls = document.querySelectorAll('a, button, input, textarea, .ability-card, .case-card');
+        interactiveEls.forEach((el) => {
+          el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hovering'));
+          el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hovering'));
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. NAVBAR SCROLL BEHAVIOR, ACTIVE SECTION SPY & MOBILE HAMBURGER
+         ---------------------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const backToTopBtn = document.getElementById('backToTop');
+
+      function handleScroll() {
+        const scrollY = window.scrollY;
+
+        // Solid dark navbar on scroll
+        if (scrollY > 45) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        // Back-to-top visibility
+        if (scrollY > 480) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+
+        // Active link spy
+        let currentSectionId = 'home';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 140;
+          const height = sec.offsetHeight;
+          if (scrollY >= top && scrollY < top + height) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          const href = link.getAttribute('href').replace('#', '');
+          if (href === currentSectionId || (currentSectionId === 'skills' && href === 'abilities') || (currentSectionId === 'equipment' && href === 'cases') || (currentSectionId === 'philosophy' && href === 'about')) {
+            if (href === currentSectionId) {
+              link.classList.add('active');
+            }
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Mobile Hamburger Toggle
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('open');
+        hamburgerBtn.classList.toggle('open', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+          hamburgerBtn.classList.remove('open');
+          hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Back to Top Click
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. SCROLL REVEAL, ANIMATED COUNTERS & SKILL PROGRESS BARS
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // Animated Counters
+      let countersAnimated = false;
+      const statsRibbon = document.getElementById('statsRibbon');
+      const counters = document.querySelectorAll('.counter');
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !countersAnimated) {
+            countersAnimated = true;
+            counters.forEach((counter) => {
+              const target = parseInt(counter.getAttribute('data-target'), 10);
+              const suffix = counter.getAttribute('data-suffix') || '';
+              const duration = 1600;
+              const startTime = performance.now();
+
+              function updateCounter(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentVal = Math.round(target * easeOut);
+                counter.textContent = currentVal.toLocaleString() + suffix;
+
+                if (progress < 1) {
+                  requestAnimationFrame(updateCounter);
+                } else {
+                  counter.textContent = target.toLocaleString() + suffix;
+                }
+              }
+              requestAnimationFrame(updateCounter);
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+
+      if (statsRibbon) counterObserver.observe(statsRibbon);
+
+      // Animated Skill Bars
+      let skillsAnimated = false;
+      const skillBarsContainer = document.getElementById('skillBarsContainer');
+      const skillFills = document.querySelectorAll('.skill-fill');
+
+      const skillsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !skillsAnimated) {
+            skillsAnimated = true;
+            skillFills.forEach((bar) => {
+              const targetWidth = bar.getAttribute('data-width');
+              bar.style.width = targetWidth;
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+
+      if (skillBarsContainer) skillsObserver.observe(skillBarsContainer);
+
+      /* ----------------------------------------------------------------------
+         6. FIVE-SECOND FUTURE VISION COUNTDOWN SIMULATION
+         ---------------------------------------------------------------------- */
+      const triggerPrecogBtn = document.getElementById('triggerPrecogBtn');
+      const precogRing = document.getElementById('precogRing');
+      const precogCounter = document.getElementById('precogCounter');
+      const precogState = document.getElementById('precogState');
+      const precogReadout = document.getElementById('precogReadout');
+
+      const visionScenarios = [
+        'T+5.0s PROJECTION: Shadow manifestation detected behind left pillar — sidestep 0.8m right and deploy Crimson Seal.',
+        'T+5.0s PROJECTION: Sudden thermal drop at north threshold — entity preparing sonic shriek; raise Holy Cross ward.',
+        'T+5.0s PROJECTION: Spectral decoy fading in corridor — true target descending from rafters in 4.2 seconds.',
+        'T+5.0s PROJECTION: Perimeter lantern extinguishes — hostile lunge incoming at chest height; counter-pivot ready.'
+      ];
+
+      let precogTimer = null;
+      let scenarioIdx = 0;
+      const circumference = 2 * Math.PI * 68; // ~427.25
+      precogRing.style.strokeDasharray = `${circumference}`;
+
+      triggerPrecogBtn.addEventListener('click', () => {
+        if (precogTimer) {
+          clearInterval(precogTimer);
+        }
+
+        const totalMs = 5000;
+        const stepMs = 50;
+        let remainingMs = totalMs;
+
+        triggerPrecogBtn.disabled = true;
+        triggerPrecogBtn.textContent = 'Scanning +5.0s Horizon...';
+        precogState.textContent = 'VISION ACTIVE';
+        precogState.style.color = '#FF6B7E';
+        precogRing.style.stroke = '#BDA77C';
+
+        const chosenScenario = visionScenarios[scenarioIdx % visionScenarios.length];
+        scenarioIdx++;
+        precogReadout.textContent = chosenScenario;
+
+        precogTimer = setInterval(() => {
+          remainingMs -= stepMs;
+          if (remainingMs <= 0) {
+            clearInterval(precogTimer);
+            precogTimer = null;
+            precogCounter.textContent = '0.0s';
+            precogRing.style.strokeDashoffset = `${circumference}`;
+            precogState.textContent = 'OUTCOME ALTERED';
+            precogState.style.color = '#7CE39B';
+            precogRing.style.stroke = '#C6283D';
+            triggerPrecogBtn.disabled = false;
+            triggerPrecogBtn.textContent = 'Initiate 5-Second Vision';
+
+            window.setTimeout(() => {
+              if (!precogTimer) {
+                precogCounter.textContent = '5.0s';
+                precogRing.style.strokeDashoffset = '0';
+                precogState.textContent = 'STANDBY';
+                precogState.style.color = '#BDA77C';
+              }
+            }, 2400);
+          } else {
+            const sec = (remainingMs / 1000).toFixed(1);
+            precogCounter.textContent = `${sec}s`;
+            const offset = circumference * (1 - remainingMs / totalMs);
+            precogRing.style.strokeDashoffset = `${offset}`;
+          }
+        }, stepMs);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CASE FILE DETAILS MODAL
+         ---------------------------------------------------------------------- */
+      const caseDatabase = {
+        case1: {
+          kicker: 'RESTRICTED DOSSIER // CASE #001',
+          title: 'THE CRIMSON WIDOW',
+          meta: [
+            { label: 'Target Entity', value: 'Kuntilanak Merah' },
+            { label: 'Threat Classification', value: 'S-RANK (APEX HOSTILE)' },
+            { label: 'Operational Location', value: 'Abandoned Residential Area' },
+            { label: 'Mission Outcome', value: 'Completed — Entity Hunted' }
+          ],
+          briefing:
+            'Following seven consecutive disappearances inside a condemned colonial housing complex, Division sensors detected an intense crimson spiritual signature. The entity—a Crimson Kuntilanak—demonstrated aggressive territorial dominance and high-frequency auditory disorientation.',
+          tactics:
+            'Entering the central courtyard at 02:14 hours, Raqiy utilized Five-Second Future Vision to anticipate three high-velocity ambushes from upper-story balconies. Using the Van Hellsing Holy Cross to disrupt her vocal resonance, he anchored her ethereal form with a Crimson Seal and completed the exorcism without collateral damage.'
+        },
+        case2: {
+          kicker: 'RESTRICTED DOSSIER // CASE #002',
+          title: 'THE FLYING PREDATOR',
+          meta: [
+            { label: 'Target Entity', value: 'Kuyang' },
+            { label: 'Threat Classification', value: 'A-RANK (NOCTURNAL PREDATOR)' },
+            { label: 'Operational Location', value: 'Remote Highland Village' },
+            { label: 'Mission Outcome', value: 'Captured — Alive in Containment' }
+          ],
+          briefing:
+            'Villagers reported a hovering crimson luminescence stalking rooftops after midnight. Spectral Detector readings confirmed a nocturnal Kuyang exhibiting evasive aerial agility and heightened sensory awareness.',
+          tactics:
+            'Command ordered live capture for Division anatomical and spiritual research. Raqiy mapped the entity’s patrol altitude over two nights, predicted its descent vector five seconds prior to strike, and ensnared it inside a triangulated Crimson Seal net.'
+        },
+        case3: {
+          kicker: 'RESTRICTED DOSSIER // CASE #003',
+          title: 'THE THOUSAND SHADOWS',
+          meta: [
+            { label: 'Target Entity', value: '1,000 Tuyul Swarm' },
+            { label: 'Threat Classification', value: 'MASS ENCOUNTER' },
+            { label: 'Operation Duration', value: '24 HOURS' },
+            { label: 'Mission Outcome', value: 'Completed — All Targets Hunted' }
+          ],
+          briefing:
+            'An illicit occult vault rupture unleashed a synchronized swarm of 1,000 Tuyul across a commercial district, causing widespread financial sabotage and poltergeist disturbances.',
+          tactics:
+            'Operating solo over an uninterrupted 24-hour campaign, Raqiy traced the swarm’s hive-node back to its central cursed totem. By predicting flanking movements five seconds ahead, he systematically neutralized all 1,000 entities and severed the binding pact.'
+        },
+        case4: {
+          kicker: 'RESTRICTED DOSSIER // CASE #004',
+          title: 'THE UNKNOWN PRESENCE',
+          meta: [
+            { label: 'Target Entity', value: 'Unidentified Paranormal Entity' },
+            { label: 'Threat Classification', value: 'UNKNOWN (UNINDEXED)' },
+            { label: 'Clearance Level', value: 'SSS-EYES ONLY' },
+            { label: 'Mission Outcome', value: 'Investigation Concluded' }
+          ],
+          briefing:
+            'Deployed to investigate a sealed subterranean archive where conventional instruments failed completely. The entity exhibited no known folklore signature and distorted ambient light around its perimeter.',
+          tactics:
+            'Relying on Spiritual Resistance and Enhanced Perception, Raqiy documented the anomaly’s behavioral triggers in the Classified Grimoire, stabilized the spatial rift, and concluded the operation with full survival and zero contamination.'
+        }
+      };
+
+      const caseModal = document.getElementById('caseModal');
+      const modalKicker = document.getElementById('modalKicker');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMetaGrid = document.getElementById('modalMetaGrid');
+      const modalBriefing = document.getElementById('modalBriefing');
+      const modalTactics = document.getElementById('modalTactics');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+
+      function openCaseModal(caseKey) {
+        const data = caseDatabase[caseKey];
+        if (!data) return;
+
+        modalKicker.textContent = data.kicker;
+        modalTitle.textContent = data.title;
+        modalMetaGrid.innerHTML = data.meta
+          .map(
+            (item) => `
+              <div class="modal-meta-item">
+                <span>${item.label}</span>
+                <strong>${item.value}</strong>
+              </div>
+            `
+          )
+          .join('');
+        modalBriefing.textContent = data.briefing;
+        modalTactics.textContent = data.tactics;
+
+        caseModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeCaseModal() {
+        caseModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.view-case-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openCaseModal(btn.getAttribute('data-case'));
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeCaseModal);
+      modalDoneBtn.addEventListener('click', closeCaseModal);
+
+      caseModal.addEventListener('click', (e) => {
+        if (e.target === caseModal) closeCaseModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && caseModal.classList.contains('open')) {
+          closeCaseModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. CONTACT FORM VALIDATION & MAILTO DISPATCH
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('senderName');
+        const emailInput = document.getElementById('senderEmail');
+        const subjectInput = document.getElementById('caseSubject');
+        const messageInput = document.getElementById('caseMessage');
+
+        const groupName = document.getElementById('groupName');
+        const groupEmail = document.getElementById('groupEmail');
+        const groupSubject = document.getElementById('groupSubject');
+        const groupMessage = document.getElementById('groupMessage');
+
+        let isValid = true;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (nameInput.value.trim().length < 2) {
+          groupName.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupName.classList.remove('has-error');
+        }
+
+        if (!emailRegex.test(emailInput.value.trim())) {
+          groupEmail.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupEmail.classList.remove('has-error');
+        }
+
+        if (subjectInput.value.trim().length < 3) {
+          groupSubject.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupSubject.classList.remove('has-error');
+        }
+
+        if (messageInput.value.trim().length < 15) {
+          groupMessage.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupMessage.classList.remove('has-error');
+        }
+
+        if (!isValid) {
+          formFeedback.textContent = 'Validation failed: Please complete all required fields accurately before transmitting.';
+          formFeedback.classList.add('show');
+          return;
+        }
+
+        const recipient = 'raqiy.vanhellsing@vh-division.org';
+        const mailSubject = encodeURIComponent(`[PARANORMAL REPORT] ${subjectInput.value.trim()}`);
+        const mailBody = encodeURIComponent(
+          `VAN HELLSING PARANORMAL INVESTIGATION DIVISION — CASE DISPATCH\n` +
+          `------------------------------------------------------------\n` +
+          `Witness / Sender: ${nameInput.value.trim()}\n` +
+          `Return Email: ${emailInput.value.trim()}\n` +
+          `Classification: ${subjectInput.value.trim()}\n\n` +
+          `Incident Report:\n${messageInput.value.trim()}`
+        );
+
+        formFeedback.textContent =
+          'Input verified. Opening your default email client to dispatch the report directly to the Van Hellsing Division...';
+        formFeedback.classList.add('show');
+
+        window.location.href = `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
+      });
+
+      /* ----------------------------------------------------------------------
+         9. DOWNLOAD / PRINT PERSONNEL CV (PDF VIA BROWSER PRINT)
+         ---------------------------------------------------------------------- */
+      const downloadCvBtn = document.getElementById('downloadCvBtn');
+      downloadCvBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      /* ----------------------------------------------------------------------
+         10. OPTIONAL DARK GOTHIC AMBIENT SOUND SYNTHESIZER (DEFAULT OFF)
+         ---------------------------------------------------------------------- */
+      const audioToggle = document.getElementById('audioToggle');
+      const audioLabel = document.getElementById('audioLabel');
+      let audioCtx = null;
+      let isAudioPlaying = false;
+      let masterGain = null;
+
+      function startGothicDrone() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+
+          // Low-pass filter for warm cinematic dark cathedral drone
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(190, audioCtx.currentTime);
+
+          // Deep D1 + A1 + F2 subtle gothic minor fifth chord
+          const freqs = [36.71, 55.0, 87.31];
+          freqs.forEach((freq, index) => {
+            const osc = audioCtx.createOscillator();
+            const oscGain = audioCtx.createGain();
+            osc.type = index === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            oscGain.gain.setValueAtTime(index === 0 ? 0.45 : 0.14, audioCtx.currentTime);
+            osc.connect(oscGain);
+            oscGain.connect(filter);
+            osc.start();
+          });
+
+          filter.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + 1.2);
+      }
+
+      function stopGothicDrone() {
+        if (audioCtx && masterGain) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+        }
+      }
+
+      audioToggle.addEventListener('click', () => {
+        isAudioPlaying = !isAudioPlaying;
+        audioToggle.classList.toggle('active', isAudioPlaying);
+        audioToggle.setAttribute('aria-pressed', String(isAudioPlaying));
+        audioLabel.textContent = isAudioPlaying ? 'Audio: On' : 'Audio: Off';
+
+        if (isAudioPlaying) {
+          startGothicDrone();
+        } else {
+          stopGothicDrone();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
